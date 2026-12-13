@@ -1,0 +1,517 @@
+<title>Career Wrapped</title>
+<meta name="claude:search" content="A portfolio piece by Monish Kanungo: an interactive story-style recap of an AI engineering career, in the format of a music year-in-review. Tap through animated slides on education, internships, projects, research and skills, with synthesized music, then follow links to Oora.ai, MarkMem, Haulnova and EagleLens.ai. Also called career wrapped, portfolio story.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+  /* Layout: a phone-shaped story frame, centered, one full-bleed colour world per slide.
+     Palette: violet night, lime, flame, teal, cobalt, hot pink, sun yellow. */
+  :root {
+    --night: #12002b;
+    --lime: #c6ff3d;
+    --flame: #ff4d2e;
+    --teal: #00c2a8;
+    --cobalt: #3a1cff;
+    --pink: #ff3d9a;
+    --sun: #ffd23f;
+    --ink: #0d0618;
+    --paper: #fff8ef;
+    --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #07010f;
+    color: var(--paper);
+    font-family: var(--body);
+    padding-block: 12px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
+  }
+  .frame {
+    position: relative; overflow: hidden; isolation: isolate;
+    width: min(100%, 440px);
+    height: min(calc(100dvh - 24px), 820px);
+    min-height: 480px;
+    border-radius: 28px;
+    background: var(--night);
+    box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08);
+    touch-action: manipulation;
+  }
+
+  /* progress */
+  .bars { position: absolute; z-index: 20; top: 12px; left: 14px; right: 14px; display: flex; gap: 4px; }
+  .bars i { flex: 1; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--fg, #fff) 28%, transparent); overflow: hidden; }
+  .bars i b { display: block; height: 100%; width: 0; background: var(--fg, #fff); }
+  .bars i.done b { width: 100%; }
+  .tools { position: absolute; z-index: 20; top: 26px; right: 14px; display: flex; gap: 8px; }
+  .tools button {
+    width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+    background: color-mix(in srgb, var(--fg, #fff) 16%, transparent); color: var(--fg, #fff);
+    display: grid; place-items: center; font: 700 15px var(--body);
+    backdrop-filter: blur(6px);
+  }
+  .tools button:focus-visible, .btn:focus-visible { outline: 3px solid var(--fg, #fff); outline-offset: 2px; }
+  .who { position: absolute; z-index: 20; top: 32px; left: 16px; font: 700 11px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--fg, #fff); opacity: .8; }
+
+  /* slides */
+  .slide {
+    position: absolute; inset: 0; padding: 84px 26px 34px;
+    display: flex; flex-direction: column; justify-content: center; gap: 16px;
+    color: var(--fg); background: var(--bg);
+    opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s;
+    overflow: hidden;
+  }
+  .slide.on { opacity: 1; visibility: visible; transition: opacity .35s ease; z-index: 2; }
+  .s0 { --bg: radial-gradient(120% 80% at 80% 10%, #5a1bff 0%, var(--night) 60%); --fg: var(--paper); --a: var(--lime); }
+  .s1 { --bg: var(--flame); --fg: var(--ink); --a: var(--paper); }
+  .s2 { --bg: var(--teal); --fg: var(--ink); --a: var(--paper); }
+  .s3 { --bg: var(--cobalt); --fg: var(--paper); --a: var(--sun); }
+  .s4 { --bg: var(--pink); --fg: var(--ink); --a: var(--paper); }
+  .s5 { --bg: #0a0a12; --fg: var(--paper); --a: var(--lime); }
+  .s6 { --bg: var(--sun); --fg: var(--ink); --a: var(--cobalt); }
+  .s7 { --bg: linear-gradient(170deg, #25004f, #12002b 70%); --fg: var(--paper); --a: var(--lime); }
+  .s8 { --bg: linear-gradient(150deg, var(--pink), var(--cobalt) 70%); --fg: var(--paper); --a: var(--sun); }
+  .s9 { --bg: var(--lime); --fg: var(--ink); --a: var(--cobalt); }
+
+  .kicker { font: 700 12px var(--body); letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+  h1, h2, .big { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1; }
+  h1 { font-size: clamp(2.6rem, 14vw, 4.2rem); font-weight: 900; letter-spacing: -.02em; }
+  h2 { font-size: clamp(1.5rem, 7.2vw, 2.1rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.08; }
+  .big {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.14em;
+    font-size: clamp(3.3rem, 17vw, 5.4rem);
+    font-weight: 900;
+    letter-spacing: -.04em;
+    color: var(--a);
+    line-height: .95;
+    max-width: 100%;
+  }
+  .big small { font-size: .42em; letter-spacing: -.02em; margin-left: 0; white-space: nowrap; }
+  p { margin: 0; font-size: 1.04rem; line-height: 1.45; max-width: 34ch; }
+  .muted { opacity: .8; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 7px 13px; border-radius: 99px; font: 700 .82rem var(--body); background: color-mix(in srgb, var(--fg) 14%, transparent); border: 1.5px solid color-mix(in srgb, var(--fg) 45%, transparent); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  .pair > div { min-width: 0; }
+  .pair .big { font-size: clamp(1.9rem, 9vw, 2.75rem); line-height: 1.05; column-gap: 0.1em; }
+  .pair .big small { font-size: 0.48em; }
+  .pair p { font-size: .9rem; margin-top: 6px; }
+  @media (max-width: 360px) {
+    .pair { grid-template-columns: 1fr; gap: 12px; }
+  }
+  .ghost { position: absolute; right: -10px; bottom: 40px; font: 900 clamp(7rem, 42vw, 12rem)/1 var(--display); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--fg) 22%, transparent); z-index: -1; white-space: nowrap; pointer-events: none; }
+  .blob { position: absolute; z-index: -1; border-radius: 50%; background: var(--a); opacity: .22; filter: blur(2px); animation: drift 9s ease-in-out infinite alternate; }
+  .blob.b1 { width: 300px; height: 300px; right: -110px; top: 90px; }
+  .blob.b2 { width: 180px; height: 180px; left: -70px; bottom: 120px; animation-delay: -4s; opacity: .16; }
+  @keyframes drift { to { transform: translate(-26px, 34px) scale(1.12) rotate(20deg); } }
+
+  /* entrance motion */
+  .slide.on .rise { animation: rise .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  .slide.on .d1 { animation-delay: .05s; } .slide.on .d2 { animation-delay: .2s; }
+  .slide.on .d3 { animation-delay: .38s; } .slide.on .d4 { animation-delay: .58s; }
+  .slide.on .d5 { animation-delay: .8s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(34px) scale(.96); } }
+  .slide.on .pop { animation: pop .6s cubic-bezier(.3,1.6,.5,1) backwards; animation-delay: .3s; }
+  @keyframes pop { from { opacity: 0; transform: scale(.4) rotate(-6deg); } }
+
+  /* intro */
+  .btn { align-self: flex-start; border: 0; cursor: pointer; border-radius: 99px; padding: 17px 32px; font: 800 1.12rem var(--body); background: var(--a); color: var(--ink); display: inline-flex; gap: 10px; align-items: center; box-shadow: 0 10px 30px rgba(198,255,61,.32); transition: transform .2s ease; }
+  .btn:hover { transform: scale(1.04); }
+  .eq { display: flex; align-items: flex-end; gap: 4px; height: 44px; }
+  .eq i { width: 8px; border-radius: 3px; background: var(--a); height: 30%; animation: eq 1s ease-in-out infinite alternate; }
+  .eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; }
+  .eq i:nth-child(4) { animation-delay: -.15s; } .eq i:nth-child(5) { animation-delay: -.8s; }
+  @keyframes eq { to { height: 100%; } }
+  .hint { font-size: .78rem; opacity: .6; }
+
+  /* ranking */
+  ol.rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: r; }
+  ol.rank li { counter-increment: r; display: grid; grid-template-columns: 2.2rem 1fr; gap: 10px; align-items: center; padding: 10px 14px 10px 6px; border-radius: 14px; background: rgba(255,255,255,.07); }
+  ol.rank li::before { content: counter(r); font: 900 1.7rem var(--display); color: var(--a); text-align: center; }
+  ol.rank li:first-child { background: color-mix(in srgb, var(--a) 22%, transparent); }
+  ol.rank strong { display: block; font-size: 1rem; }
+  ol.rank span { font-size: .78rem; opacity: .75; }
+  .slide.on ol.rank li { animation: rise .6s cubic-bezier(.2,.8,.2,1) backwards; }
+  .slide.on ol.rank li:nth-child(1) { animation-delay: .1s; } .slide.on ol.rank li:nth-child(2) { animation-delay: .22s; }
+  .slide.on ol.rank li:nth-child(3) { animation-delay: .34s; } .slide.on ol.rank li:nth-child(4) { animation-delay: .46s; }
+  .slide.on ol.rank li:nth-child(5) { animation-delay: .58s; }
+
+  /* summary */
+  .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .grid6 > div { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 12px 10px; min-width: 0; }
+  .grid6 b { display: block; font: 900 1.45rem var(--display); color: var(--lime); letter-spacing: -.03em; }
+  .grid6 span { font-size: .72rem; line-height: 1.25; display: block; margin-top: 4px; opacity: .85; }
+  .title-card { font-family: var(--display); font-weight: 900; font-size: clamp(1.7rem, 9vw, 2.5rem); letter-spacing: -.03em; line-height: 1; color: var(--a); }
+
+  .tapzones { position: absolute; inset: 0; z-index: 10; display: flex; }
+  .tapzones div { flex: 1; } .tapzones div:first-child { flex: 0 0 28%; }
+  .slide.s0 { z-index: 3; }
+
+
+  .s10 { --bg: linear-gradient(160deg, #5a1bff, var(--night) 72%); --fg: var(--paper); --a: var(--lime); }
+  .s3 { --solid: var(--cobalt); } .s4 { --solid: var(--pink); } .s6 { --solid: var(--sun); }
+  .go { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 12px 20px; border-radius: 99px; background: var(--fg); color: var(--solid, var(--ink)); font: 800 .92rem var(--body); text-decoration: none; }
+  .go:hover { transform: translateY(-2px); }
+  .go:focus-visible, .links a:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links { display: grid; gap: 8px; }
+  .links a { display: grid; gap: 2px; padding: 11px 16px; border-radius: 14px; background: rgba(255,255,255,.1); color: var(--fg); text-decoration: none; position: relative; min-width: 0; }
+  .links a::after { content: "↗"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--a); font-weight: 800; }
+  .links a:hover { background: color-mix(in srgb, var(--a) 24%, transparent); }
+  .links strong { font: 800 .98rem var(--body); } .links span { font-size: .76rem; opacity: .75; overflow-wrap: anywhere; padding-right: 24px; }
+  .s10 .btn { background: var(--a); }
+
+  @media (max-height: 640px) {
+    .slide { padding-top: 70px; gap: 10px; }
+    .big { font-size: clamp(2.8rem, 15vw, 4.4rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .eq i { animation: none; }
+    .slide.on .rise, .slide.on .pop, .slide.on ol.rank li { animation: none; }
+  }
+</style>
+
+<main class="frame" id="frame" aria-label="Career Wrapped story">
+  <div class="bars" id="bars" aria-hidden="true"></div>
+  <div class="who">Monish Kanungo</div>
+  <div class="tools">
+    <button id="mute" type="button" aria-label="Turn sound off" title="Sound">♪</button>
+  </div>
+
+  <section class="slide s0" data-label="Intro">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="eq rise d1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="kicker rise d1">Monish Kanungo · AI Engineer</div>
+    <h1 class="rise d2">Career<br>Wrapped</h1>
+    <p class="rise d3">From a dual degree to autonomous agents. Here are my top moments, in order.</p>
+    <button class="btn rise d4" id="start" type="button">▶ Press play</button>
+    <div class="hint rise d5">Turn your sound on. Tap right to skip ahead, left to go back, hold to pause.</div>
+  </section>
+
+  <section class="slide s1" data-label="2021">
+    <div class="ghost" aria-hidden="true">2021</div><div class="blob b1"></div><div class="blob b2"></div>
+    <div class="kicker rise d1">May 2021 · Chapter one</div>
+    <h2 class="rise d2">I spent</h2>
+    <div class="big pop"><span data-count="56">0</span><small>months</small></div>
+    <h2 class="rise d3">learning to teach machines.</h2>
+    <p class="rise d4">M.Tech (Dual Degree) in Artificial Intelligence and Data Science at Devi Ahilya Vishwavidyalaya. May 2021 to Jan 2026.</p>
+    <div class="chips rise d5"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">R</span><span class="chip">Deep Learning</span></div>
+  </section>
+
+  <section class="slide s2" data-label="Mar 2025">
+    <div class="ghost" aria-hidden="true">Mar</div><div class="blob b1"></div><div class="blob b2"></div>
+    <div class="kicker rise d1">Mar 2025 · AI Intern · Supersourcing</div>
+    <h2 class="rise d2">My first startup. A LinkedIn Top 20.</h2>
+    <div class="pair rise d3">
+      <div><div class="big"><span data-count="30">0</span><small>%</small></div><p>faster agency onboarding on GetProjects.ai</p></div>
+      <div><div class="big"><span data-count="25">0</span><small>%</small></div><p>more actionable insight from GenAI chatbots</p></div>
+    </div>
+    <p class="rise d4">FastAPI pipelines, agentic scraping, semantic vector search, and LangChain with RAG.</p>
+  </section>
+
+  <section class="slide s3" data-label="Aug 2025">
+    <div class="ghost" aria-hidden="true">Aug</div><div class="blob b1"></div><div class="blob b2"></div>
+    <div class="kicker rise d1">Aug 2025 · AI Engineer Intern · dooritt</div>
+    <h2 class="rise d2">Then I built a team of</h2>
+    <div class="big pop"><span data-count="16">0</span><small>agents</small></div>
+    <p class="rise d3">A multi-agent research platform that reads regional data and guides government and enterprise clients on infrastructure decisions.</p>
+    <p class="rise d3">I also led Oora.ai, a voice agent kiosk builder with noise cancellation and voice activity detection. It was featured at AI Summit 2026.</p>
+    <a class="go rise d4" href="https://oora.ai" target="_blank" rel="noopener">Visit Oora.ai ↗</a>
+  </section>
+
+  <section class="slide s4" data-label="Projects">
+    <div class="ghost" aria-hidden="true">Dev</div><div class="blob b1"></div><div class="blob b2"></div>
+    <div class="kicker rise d1">My side quests</div>
+    <h2 class="rise d2">Two projects on heavy rotation.</h2>
+    <div class="pair rise d3">
+      <div><div class="big"><span data-count="83.3" data-dec="1">0</span><small>%</small></div><p><b>MarkMem</b>: open-source agent memory in plain Markdown. Recall on LoCoMo.</p></div>
+      <div><div class="big"><span data-count="2">0</span><small>hotels</small></div><p><b>Haulnova</b>: AI pricing agent that two commercial clients adopted.</p></div>
+    </div>
+    <div class="row rise d4">
+      <a class="go" href="https://pypi.org/project/markmem/" target="_blank" rel="noopener">MarkMem on PyPI ↗</a>
+      <a class="go" href="https://haulnova.in" target="_blank" rel="noopener">Haulnova.in ↗</a>
+    </div>
+  </section>
+
+  <section class="slide s5" data-label="Research">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="kicker rise d1">My most-played paper</div>
+    <div class="title-card pop">ActLeak</div>
+    <h2 class="rise d2">When an agent forgets, do its tools remember?</h2>
+    <p class="rise d3">I co-authored research on action-channel memory leaks in tool-using LLM agents, with a three-layer interventional audit.</p>
+    <div class="chips rise d4"><span class="chip">Forget Consistent Coupling</span><span class="chip">ActLeak Bench</span><span class="chip">Machine unlearning</span></div>
+  </section>
+
+  <section class="slide s6" data-label="Feb 2026">
+    <div class="ghost" aria-hidden="true">2026</div><div class="blob b1"></div><div class="blob b2"></div>
+    <div class="kicker rise d1">Feb 2026 · Data Science Trainee · Yash Technologies</div>
+    <h2 class="rise d2">Full-time. Real budgets. My agents cut</h2>
+    <div class="big pop"><span data-count="28">0</span><small>% cloud waste</small></div>
+    <p class="rise d3">On EagleLens.ai I shipped a cost forecasting model, savings agents, and an autonomous agent that fixes cloud infrastructure and GitHub workflows on its own.</p>
+    <a class="go rise d4" href="https://eaglelens.ai" target="_blank" rel="noopener">Visit EagleLens.ai ↗</a>
+  </section>
+
+  <section class="slide s7" data-label="Top skills">
+    <div class="blob b1"></div>
+    <div class="kicker rise d1">My top skills of the career</div>
+    <h2 class="rise d2">Top 5 genres</h2>
+    <ol class="rank">
+      <li><div><strong>Agentic AI &amp; LLM systems</strong><span>Harness design · tool calling · MCP · agent memory</span></div></li>
+      <li><div><strong>Multi-agent orchestration</strong><span>LangGraph · LangChain · LiveKit</span></div></li>
+      <li><div><strong>Retrieval-augmented generation</strong><span>Vector databases · Neo4j · evaluation and benchmarks</span></div></li>
+      <li><div><strong>Machine learning</strong><span>PyTorch · TensorFlow · forecasting · NLP · vision</span></div></li>
+      <li><div><strong>Cloud &amp; MLOps</strong><span>AWS · GCP · Docker · Kubernetes · MLflow</span></div></li>
+    </ol>
+  </section>
+
+  <section class="slide s8" data-label="Career type">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="kicker rise d1">My career personality</div>
+    <h1 class="rise d2" style="font-size:clamp(2.3rem,12vw,3.6rem)">The Agent<br>Architect</h1>
+    <p class="rise d3">I build systems that act on their own, remember what matters, and prove they work.</p>
+    <div class="chips rise d4"><span class="chip">Memory</span><span class="chip">Orchestration</span><span class="chip">Evaluation</span><span class="chip">Real clients</span></div>
+  </section>
+
+  <section class="slide s9" data-label="Recap">
+    <div class="kicker rise d1">Monish Kanungo · Career Wrapped</div>
+    <div class="title-card rise d2" style="color:var(--ink)">My career<br>in numbers</div>
+    <div class="grid6 rise d3">
+      <div><b>3</b><span>companies</span></div>
+      <div><b>16</b><span>agents in one platform</span></div>
+      <div><b>28%</b><span>cloud waste cut</span></div>
+      <div><b>83.3%</b><span>memory recall</span></div>
+      <div><b>1</b><span>paper co-authored</span></div>
+      <div><b>2</b><span>hotel clients</span></div>
+    </div>
+    <p class="rise d4"><b>Want the full albums? Keep going.</b></p>
+  </section>
+
+  <section class="slide s10" data-label="Links">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="kicker rise d1">Listen to the full albums</div>
+    <h2 class="rise d2">See the work, then let's talk.</h2>
+    <div class="links rise d3">
+      <a href="https://oora.ai" target="_blank" rel="noopener"><strong>Oora.ai</strong><span>Voice agent kiosk builder</span></a>
+      <a href="https://pypi.org/project/markmem/" target="_blank" rel="noopener"><strong>MarkMem</strong><span>Git-native agent memory on PyPI</span></a>
+      <a href="https://haulnova.in" target="_blank" rel="noopener"><strong>Haulnova</strong><span>AI platform for hotels</span></a>
+      <a href="https://eaglelens.ai" target="_blank" rel="noopener"><strong>EagleLens.ai</strong><span>Cloud cost intelligence</span></a>
+      <a href="https://linkedin.com/in/monish-kanungo" target="_blank" rel="noopener"><strong>LinkedIn</strong><span>linkedin.com/in/monish-kanungo</span></a>
+    </div>
+    <p class="rise d4" style="font-size:.9rem">Email: <b style="user-select:text;-webkit-user-select:text">monishkanungo23@gmail.com</b></p>
+    <button class="btn rise d5" id="replay" type="button">↻ Replay</button>
+  </section>
+</main>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var frame = document.getElementById('frame');
+  var barsEl = document.getElementById('bars');
+  var muteBtn = document.getElementById('mute');
+  var DURATION = 7200;
+  var cur = -1, started = false, paused = false, elapsed = 0, lastTs = 0, raf = 0, muted = false;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  slides.forEach(function () { var i = document.createElement('i'); i.appendChild(document.createElement('b')); barsEl.appendChild(i); });
+  var bars = barsEl.children;
+
+  /* ---------- audio: everything is synthesised, nothing is downloaded ---------- */
+  var ac = null, master = null, noiseBuf = null, seqTimer = 0, step = 0, nextT = 0;
+  var BPM = 108, S16 = 60 / BPM / 4;
+  var PROG = [[57,60,64],[53,57,60],[60,64,67],[55,59,62]];
+  var BASS = [45,41,48,43];
+  /* per-slide: transpose, drum intensity (0 none, 1 kick+hat, 2 +snare, 3 +extra) */
+  var MOOD = [
+    {tr:0,  lv:0}, {tr:0, lv:1}, {tr:2, lv:2}, {tr:3, lv:2}, {tr:5, lv:2},
+    {tr:0,  lv:1}, {tr:7, lv:3}, {tr:3, lv:2}, {tr:5, lv:3}, {tr:7, lv:3}, {tr:0, lv:2}
+  ];
+  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  function initAudio() {
+    if (ac) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      ac = new AC();
+      var comp = ac.createDynamicsCompressor();
+      master = ac.createGain(); master.gain.value = muted ? 0 : 0.55;
+      master.connect(comp); comp.connect(ac.destination);
+      noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    } catch (e) { ac = null; }
+  }
+  function tone(f, t, dur, type, vol, cutoff) {
+    var o = ac.createOscillator(), g = ac.createGain(), fl = ac.createBiquadFilter();
+    o.type = type; o.frequency.value = f;
+    fl.type = 'lowpass'; fl.frequency.value = cutoff || 3000;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(fl); fl.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function kick(t) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+    g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.32);
+  }
+  function noise(t, dur, type, freq, vol, q) {
+    var s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; fl.type = type; fl.frequency.value = freq; if (q) fl.Q.value = q;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    s.connect(fl); fl.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.02);
+  }
+  function scheduleStep(n, t) {
+    var m = MOOD[Math.max(cur, 0)], tr = m.tr, bar = Math.floor(n / 16) % 4, s = n % 16;
+    var chord = PROG[bar], bassN = BASS[bar] + tr;
+    if (s === 0) chord.forEach(function (c) { tone(mtof(c + tr), t, S16 * 15, 'sawtooth', 0.035, 900); });
+    if (m.lv > 0) {
+      if (s % 4 === 0) kick(t);
+      if (s % 4 === 2) noise(t, 0.05, 'highpass', 7500, 0.18);
+      if (m.lv > 1 && (s === 4 || s === 12)) noise(t, 0.16, 'bandpass', 1900, 0.5, 0.8);
+      if (m.lv > 2 && s % 2 === 1) noise(t, 0.03, 'highpass', 9000, 0.1);
+      if (s === 0 || s === 6 || s === 8 || s === 11 || s === 14) tone(mtof(bassN), t, S16 * 2.4, 'square', 0.16, 420);
+    } else if (s === 0 || s === 8) {
+      tone(mtof(bassN), t, S16 * 7, 'sine', 0.2, 500);
+    }
+    if (s % 2 === 0) {
+      var arp = [0, 1, 2, 1, 2, 1, 0, 2][(s / 2) % 8];
+      tone(mtof(chord[arp] + tr + 12), t, S16 * 1.8, 'triangle', 0.1, 2800);
+    }
+    if (s === 0 && bar === 0 && n > 0 && m.lv > 1) tone(mtof(chord[2] + tr + 24), t, S16 * 6, 'sine', 0.06, 4000);
+  }
+  function tick() {
+    if (!ac) return;
+    while (nextT < ac.currentTime + 0.18) { scheduleStep(step, nextT); nextT += S16; step++; }
+  }
+  function startMusic() {
+    initAudio(); if (!ac) return;
+    if (ac.state === 'suspended') ac.resume();
+    if (seqTimer) return;
+    nextT = ac.currentTime + 0.08; step = 0;
+    seqTimer = setInterval(tick, 40);
+  }
+  function stopMusic() { clearInterval(seqTimer); seqTimer = 0; }
+  function whoosh() {
+    if (!ac || muted) return;
+    var t = ac.currentTime;
+    var s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; fl.type = 'bandpass'; fl.Q.value = 1.2;
+    fl.frequency.setValueAtTime(400, t); fl.frequency.exponentialRampToValueAtTime(5000, t + 0.32);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.12); g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+    s.connect(fl); fl.connect(g); g.connect(master); s.start(t); s.stop(t + 0.4);
+  }
+  function ding(delay) {
+    if (!ac || muted) return;
+    var t = ac.currentTime + delay, tr = MOOD[Math.max(cur, 0)].tr;
+    [76, 83, 88].forEach(function (n, i) { tone(mtof(n + tr), t + i * 0.07, 0.6, 'sine', 0.13, 6000); });
+  }
+  function setMuted(m) {
+    muted = m;
+    if (master) master.gain.setTargetAtTime(m ? 0 : 0.55, ac.currentTime, 0.03);
+    muteBtn.textContent = m ? '×' : '♪';
+    muteBtn.setAttribute('aria-label', m ? 'Turn sound on' : 'Turn sound off');
+  }
+  muteBtn.addEventListener('click', function (e) { e.stopPropagation(); initAudio(); setMuted(!muted); });
+  muteBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  document.addEventListener('visibilitychange', function () {
+    if (!ac) return;
+    if (document.hidden) { ac.suspend(); paused = true; } else { if (started) ac.resume(); paused = false; lastTs = 0; }
+  });
+
+  /* ---------- counters ---------- */
+  function countUp(root) {
+    root.querySelectorAll('[data-count]').forEach(function (el) {
+      var to = parseFloat(el.getAttribute('data-count')), dec = +(el.getAttribute('data-dec') || 0);
+      if (reduce) { el.textContent = to.toFixed(dec); return; }
+      var t0 = performance.now(), dur = 1300;
+      (function f(now) {
+        var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (to * e).toFixed(dec);
+        if (p < 1 && el.closest('.slide').classList.contains('on')) requestAnimationFrame(f); else el.textContent = to.toFixed(dec);
+      })(t0);
+    });
+  }
+
+  /* ---------- navigation ---------- */
+  function go(n, fromUser) {
+    if (n < 0) n = 0;
+    if (n >= slides.length) { n = slides.length - 1; }
+    var prev = cur;
+    cur = n; elapsed = 0; lastTs = 0;
+    slides.forEach(function (s, i) { s.classList.toggle('on', i === n); });
+    for (var i = 0; i < bars.length; i++) {
+      bars[i].className = i < n ? 'done' : '';
+      bars[i].firstChild.style.width = i < n ? '100%' : '0';
+    }
+    var fg = getComputedStyle(slides[n]).getPropertyValue('--fg');
+    frame.style.setProperty('--fg', fg);
+    if (n !== prev) { if (started) { whoosh(); ding(0.45); } countUp(slides[n]); }
+  }
+  function loop(ts) {
+    raf = requestAnimationFrame(loop);
+    if (!started || paused) { lastTs = 0; return; }
+    if (!lastTs) { lastTs = ts; return; }
+    elapsed += ts - lastTs; lastTs = ts;
+    if (cur < slides.length - 1) {
+      var b = bars[cur].firstChild;
+      b.style.width = Math.min(100, elapsed / DURATION * 100) + '%';
+      if (elapsed >= DURATION) go(cur + 1);
+    }
+  }
+
+  var downAt = 0, held = false, holdT = 0;
+  frame.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button, a')) return;
+    downAt = Date.now(); held = false;
+    holdT = setTimeout(function () { held = true; paused = true; }, 260);
+  });
+  function release(e) {
+    clearTimeout(holdT);
+    if (!downAt) return;
+    var wasHeld = held; downAt = 0; held = false;
+    if (wasHeld) { paused = false; lastTs = 0; return; }
+    if (!started || (e.target && e.target.closest && e.target.closest('button, a'))) return;
+    var r = frame.getBoundingClientRect();
+    if ((e.clientX - r.left) < r.width * 0.28) go(cur - 1, true); else go(cur + 1, true);
+  }
+  frame.addEventListener('pointerup', release);
+  frame.addEventListener('pointercancel', function () { clearTimeout(holdT); downAt = 0; if (held) { paused = false; lastTs = 0; } held = false; });
+  document.addEventListener('keydown', function (e) {
+    if (!started) { if (e.key === 'Enter' || e.key === ' ') { if (document.activeElement && document.activeElement.tagName === 'BUTTON') return; e.preventDefault(); begin(); } return; }
+    if (e.key === 'ArrowRight') go(cur + 1, true);
+    else if (e.key === 'ArrowLeft') go(cur - 1, true);
+    else if (e.key === ' ') { e.preventDefault(); paused = !paused; lastTs = 0; }
+    else if (e.key.toLowerCase() === 'm') muteBtn.click();
+  });
+
+  function begin() {
+    if (started) return;
+    started = true; startMusic(); go(1);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data === 'career-wrapped:play') {
+      if (!started) begin();
+      else { startMusic(); go(1, true); }
+    }
+  });
+  document.getElementById('start').addEventListener('click', function (e) { e.stopPropagation(); begin(); });
+  document.getElementById('start').addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  var rp = document.getElementById('replay');
+  rp.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  rp.addEventListener('click', function (e) { e.stopPropagation(); go(1); });
+
+  go(0);
+  requestAnimationFrame(loop);
+})();
+</script>

@@ -1,0 +1,7 @@
+[build]
+  base = "3d-portfolio"
+  command = "pnpm build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
