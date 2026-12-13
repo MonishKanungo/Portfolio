@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: config.ogImg,
-        width: 800,
-        height: 600,
-        alt: "Portfolio preview",
+        width: 1344,
+        height: 756,
+        alt: "Monish Kanungo — Interactive 3D AI/ML Portfolio",
       },
     ],
     type: "website",

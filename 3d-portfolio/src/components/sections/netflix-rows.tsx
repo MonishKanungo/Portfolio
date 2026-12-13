@@ -8,6 +8,8 @@ import {
   ChevronRight,
   Info,
   Play,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -69,6 +71,7 @@ export function triggerNetflixModal(itemId: string) {
 
 export default function NetflixRowsSection() {
   const [modalItem, setModalItem] = useState<NetflixCardItem | null>(null);
+  const [peekMuted, setPeekMuted] = useState(true);
   const [peek, setPeek] = useState<{
     item: NetflixCardItem;
     left: number;
@@ -177,6 +180,7 @@ export default function NetflixRowsSection() {
         const w = Math.min(rect.width * 1.25, window.innerWidth - 24);
         const rawLeft = rect.left - (w - rect.width) / 2;
         const clampedLeft = Math.max(12, Math.min(rawLeft, window.innerWidth - w - 12));
+        setPeekMuted(true);
         setPeek({
           item,
           width: w,
@@ -253,18 +257,47 @@ export default function NetflixRowsSection() {
                 : undefined
             }
           >
-            {peek.item.img && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={peek.item.img}
-                alt={peek.item.title}
-                className={cn(
-                  "h-full w-full",
-                  peek.item.containImg ? "object-contain p-4 pb-8" : "object-cover object-center"
-                )}
-              />
+            {peek.item.video ? (
+              <>
+                <video
+                  src={peek.item.video}
+                  poster={peek.item.img}
+                  autoPlay
+                  loop
+                  muted={peekMuted}
+                  playsInline
+                  className="h-full w-full object-cover object-center"
+                />
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setPeekMuted((m) => !m);
+                  }}
+                  aria-label={peekMuted ? "Unmute preview" : "Mute preview"}
+                  className="absolute bottom-3 right-3 z-20 w-8 h-8 rounded-full bg-black/70 border border-white/40 grid place-items-center text-white hover:border-white hover:bg-black/90 transition-colors"
+                >
+                  {peekMuted ? (
+                    <VolumeX className="w-4 h-4" />
+                  ) : (
+                    <Volume2 className="w-4 h-4" />
+                  )}
+                </button>
+              </>
+            ) : (
+              peek.item.img && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={peek.item.img}
+                  alt={peek.item.title}
+                  className={cn(
+                    "h-full w-full",
+                    peek.item.containImg ? "object-contain p-4 pb-8" : "object-cover object-center"
+                  )}
+                />
+              )
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#222222] via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#222222] via-transparent to-transparent" />
           </div>
           <div className="p-3.5">
             <div className="flex items-center gap-2 mb-2">
@@ -512,6 +545,24 @@ function NetflixRow({
         <h2 className="font-display text-2xl sm:text-3xl tracking-[0.04em] text-white">
           {title}
         </h2>
+        <div className="ml-auto flex md:hidden items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => scrollTrack(-1)}
+            aria-label={`Scroll ${title} left`}
+            className="w-8 h-8 rounded-full bg-white/10 border border-white/15 grid place-items-center text-white active:bg-[#e50914]"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollTrack(1)}
+            aria-label={`Scroll ${title} right`}
+            className="w-8 h-8 rounded-full bg-white/10 border border-white/15 grid place-items-center text-white active:bg-[#e50914]"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
       <div className="relative group/row">
@@ -526,8 +577,12 @@ function NetflixRow({
 
         <div
           ref={trackRef}
-          style={{ WebkitOverflowScrolling: "touch" }}
-          className="flex gap-3 sm:gap-4 overflow-x-auto touch-pan-x px-4 sm:px-8 md:px-14 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          data-lenis-prevent
+          style={{
+            WebkitOverflowScrolling: "touch",
+            touchAction: "pan-x pan-y",
+          }}
+          className="flex gap-3 sm:gap-4 overflow-x-auto overscroll-x-contain scroll-smooth px-4 sm:px-8 md:px-14 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {rowKey === "top"
             ? TOP_10_SKILLS.map((skill) => (

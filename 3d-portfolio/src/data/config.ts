@@ -31,7 +31,7 @@ const config = {
   githubRepo: "markmem",
 
   get ogImg() {
-    return "/images/markmem-preface.png";
+    return "/linkedin-thumbnail.png";
   },
   portfoliosHere: "https://monishai.netlify.app/",
   social: {
