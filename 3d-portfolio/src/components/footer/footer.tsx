@@ -40,7 +40,7 @@ function Footer() {
                 Home
               </Link>
               <Link href="/#skills" className="hover:text-[#e50914] transition-colors">
-                3D Stack
+                Skills
               </Link>
               <Link href="/#projects" className="hover:text-[#e50914] transition-colors">
                 Top Projects
@@ -48,8 +48,8 @@ function Footer() {
               <Link href="/#experience" className="hover:text-[#e50914] transition-colors">
                 Experience
               </Link>
-              <Link href="/#expertise" className="hover:text-[#e50914] transition-colors">
-                Expertise &amp; Agent Harnesses
+              <Link href="/#contact" className="hover:text-[#e50914] transition-colors">
+                Contact
               </Link>
             </nav>
           </div>
@@ -64,7 +64,7 @@ function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-[#333333] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#757575]">
+        <div className="border-t border-[#333333] pt-6 flex items-center justify-center text-xs text-[#757575]">
           <p>
             ©{" "}
             <Suspense fallback={null}>
@@ -72,7 +72,6 @@ function Footer() {
             </Suspense>{" "}
             {config.author}. All rights reserved.
           </p>
-          <p>Netflix-inspired 3D AI Portfolio</p>
         </div>
       </div>
     </footer>

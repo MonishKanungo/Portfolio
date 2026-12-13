@@ -14,18 +14,16 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import projects from "@/data/projects";
 import {
   EXPERIENCE,
-  EXPERTISE,
   TOP_10_SKILLS,
 } from "@/data/constants";
 import CareerWrappedRow from "./career-wrapped";
 import { cn } from "@/lib/utils";
 
-type RowKey = "projects" | "experience" | "expertise" | "top";
+type RowKey = "projects" | "experience" | "top";
 
 const ROW_ORDER: RowKey[] = [
   "projects",
   "experience",
-  "expertise",
   "top",
 ];
 
@@ -37,6 +35,7 @@ type NetflixCardItem = {
   description: string;
   tags: string[];
   img?: string;
+  video?: string;
   containImg?: boolean;
   gradient: string;
   link?: string;
@@ -55,14 +54,12 @@ const CARD_GRADIENTS = [
 const ROW_TITLES: Record<RowKey, string> = {
   projects: "Projects · Straight Heat",
   experience: "Experience · The Lore",
-  expertise: "My Expertise",
   top: "Top 10 Skills · Zero Skips",
 };
 
 const ROW_ANCHORS: Record<RowKey, string> = {
   projects: "projects",
   experience: "experience",
-  expertise: "expertise",
   top: "top-skills",
 };
 
@@ -92,6 +89,7 @@ export default function NetflixRowsSection() {
       description: p.description,
       tags: p.tags,
       img: p.src,
+      video: p.id === "haulnova" ? "/videos/launch-film.mp4" : undefined,
       gradient: CARD_GRADIENTS[idx % CARD_GRADIENTS.length],
       link: p.live !== "#" ? p.live : p.github,
       linkLabel: p.linkLabel ?? "Explore Project",
@@ -136,30 +134,14 @@ export default function NetflixRowsSection() {
       episodes: e.episodes ?? e.description.map((d, i) => [`Highlight ${i + 1}`, d]),
     }));
 
-    const expertiseItems: NetflixCardItem[] = EXPERTISE.map((ex, idx) => ({
-      id: `expertise:${ex.id}`,
-      row: "expertise",
-      title: ex.title,
-      subtitle: ex.subtitle,
-      description: ex.description,
-      tags: ex.tags,
-      gradient:
-        ex.id === "agent-harness"
-          ? "linear-gradient(135deg, #c10812, #260306)"
-          : CARD_GRADIENTS[(idx + 2) % CARD_GRADIENTS.length],
-      episodes: ex.episodes,
-    }));
-
     const byRow: Record<Exclude<RowKey, "top">, NetflixCardItem[]> = {
       projects: projectItems,
       experience: experienceItems,
-      expertise: expertiseItems,
     };
 
     const allItems = [
       ...projectItems,
       ...experienceItems,
-      ...expertiseItems,
     ];
 
     return { byRow, allItems };
@@ -355,9 +337,9 @@ export default function NetflixRowsSection() {
                   type="button"
                   onClick={() => setModalItem(null)}
                   aria-label="Close modal"
-                  className="sticky sm:absolute top-3.5 right-3.5 float-right sm:float-none m-3 sm:m-0 z-10 w-9 h-9 rounded-full bg-[#181818]/90 border border-white/20 grid place-items-center text-white hover:bg-[#e50914] hover:border-[#e50914] transition-colors"
+                  className="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-black/80 border border-white/30 grid place-items-center text-white shadow-lg hover:bg-[#e50914] hover:border-[#e50914] transition-colors"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
                 <div className="absolute left-5 right-5 sm:left-8 sm:right-8 bottom-4">
                   <DialogTitle className="font-display text-3xl sm:text-5xl tracking-wide text-white leading-none">
@@ -399,6 +381,22 @@ export default function NetflixRowsSection() {
                       {modalItem.linkLabel ?? "Open Link"}
                       <ArrowUpRight className="w-4 h-4" />
                     </Link>
+                  </div>
+                )}
+
+                {modalItem.video && (
+                  <div className="pt-1">
+                    <h3 className="font-display text-2xl tracking-wide text-white mb-2">
+                      Launch Film
+                    </h3>
+                    <video
+                      src={modalItem.video}
+                      poster={modalItem.img}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="w-full rounded-lg border border-white/10 bg-black aspect-video"
+                    />
                   </div>
                 )}
 
@@ -528,37 +526,41 @@ function NetflixRow({
 
         <div
           ref={trackRef}
-          className="flex gap-3 sm:gap-4 overflow-x-auto px-4 sm:px-8 md:px-14 py-2 scroll-smooth snap-x snap-proximity [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ WebkitOverflowScrolling: "touch" }}
+          className="flex gap-3 sm:gap-4 overflow-x-auto touch-pan-x px-4 sm:px-8 md:px-14 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {rowKey === "top"
             ? TOP_10_SKILLS.map((skill) => (
                 <div
                   key={skill.rank}
-                  className="flex-none w-[205px] sm:w-[225px] flex items-end snap-start group/top"
+                  className="flex-none flex items-end group/top pr-2"
                 >
                   <em
-                    className="font-display not-italic text-[120px] sm:text-[150px] leading-[0.78] text-[#141414] select-none -mr-4 z-0"
-                    style={{ WebkitTextStroke: "3px #777777" }}
+                    className="font-display not-italic text-[148px] sm:text-[184px] leading-[0.74] text-[#141414] select-none -mr-6 sm:-mr-7 z-0"
+                    style={{ WebkitTextStroke: "3.5px #777777" }}
                   >
                     {skill.rank}
                   </em>
                   <div
                     style={{
-                      background: `linear-gradient(160deg, ${skill.gradient})`,
+                      background: `linear-gradient(170deg, ${skill.gradient})`,
                     }}
-                    className="relative z-10 flex-1 h-[135px] sm:h-[155px] rounded-md p-3.5 flex flex-col justify-between border border-white/10 transition-transform duration-200 group-hover/top:scale-105 group-hover/top:border-[#e50914]"
+                    className="relative z-10 w-[132px] sm:w-[154px] aspect-[2/3] rounded-md overflow-hidden border border-white/15 flex flex-col items-center justify-between pt-6 pb-0 px-3 text-center shadow-[0_12px_30px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover/top:scale-105 group-hover/top:border-white/50"
                   >
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-white/70">
-                      #{skill.rank} Skill
-                    </span>
-                    <div>
-                      <div className="font-display text-xl tracking-wide text-white leading-tight">
+                    <div className="flex-1 flex flex-col items-center justify-center gap-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={skill.icon}
+                        alt={skill.title}
+                        className="w-11 h-11 sm:w-12 sm:h-12 object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
+                      />
+                      <div className="font-display text-lg sm:text-xl tracking-wide text-white leading-tight">
                         {skill.title}
                       </div>
-                      <p className="mt-1 text-[11px] text-zinc-200/85 line-clamp-2 leading-snug">
-                        {skill.detail}
-                      </p>
                     </div>
+                    <span className="w-[calc(100%-16px)] rounded-t bg-[#e50914] px-2 py-1 text-[10px] font-bold tracking-wide text-white shadow">
+                      {skill.badge}
+                    </span>
                   </div>
                 </div>
               ))

@@ -137,7 +137,8 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
     const descriptionId = newId("as");
     doc.assets[descriptionId] = { id: descriptionId, kind: "texture", name: descriptionArtwork(description),
       hash: `description-${id}`, size: 0 };
-    const descriptionMaterial = material(`Description ${title}`, { color: "#ffffff", roughness: 1,
+    const descriptionMaterial = material(`Description ${title}`, { color: "#ffffff", roughness: 0.4,
+      emissive: "#ffffff", emissiveIntensity: 0.35,
       transparent: true, maps: { map: descriptionId, normalMap: null, roughnessMap: null } });
     add({ id: newId("nd"), name: `Description ${title}`, type: "mesh", materialId: descriptionMaterial,
       geometry: { kind: "plane", params: { width: 4.8, height: 1.4 } },
@@ -207,8 +208,8 @@ function descriptionArtwork(text: string): string {
     else lines[lines.length - 1] += ` ${word}`;
   }
   const escape = (line: string) => line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const size = Math.min(68, 250 / Math.max(lines.length, 1));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="300" viewBox="0 0 1024 300"><g fill="white" font-family="Arial, sans-serif" font-size="${size}" text-anchor="start">${lines.map((line, index) => `<text x="0" y="${78 + index * size * 1.2}">${escape(line)}</text>`).join("")}</g></svg>`;
+  const size = Math.min(132, 480 / Math.max(lines.length, 1));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="600" viewBox="0 0 2048 600"><g fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="${size}" text-anchor="start">${lines.map((line, index) => `<text x="0" y="${150 + index * size * 1.24}">${escape(line)}</text>`).join("")}</g></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 

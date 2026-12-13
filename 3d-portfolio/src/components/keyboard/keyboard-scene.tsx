@@ -269,6 +269,26 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
             </button>
           </div>
 
+          {/* Crisp HTML Skill Writeup HUD on desktop when hovering/clicking any 3D key */}
+          {(selected ?? pinnedSkill) && (
+            <div className="hidden md:flex items-center gap-3.5 max-w-xl rounded-xl border border-white/15 bg-[#0d0d0d]/90 backdrop-blur-md px-5 py-3 shadow-2xl text-left">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={(selected ?? pinnedSkill)!.icon}
+                alt=""
+                className="w-7 h-7 object-contain shrink-0"
+              />
+              <div className="min-w-0">
+                <div className="font-display text-xl tracking-wide text-white leading-none">
+                  {(selected ?? pinnedSkill)!.label}
+                </div>
+                <p className="text-sm text-zinc-200 mt-1 leading-snug">
+                  {(selected ?? pinnedSkill)!.shortDescription}
+                </p>
+              </div>
+            </div>
+          )}
+
           <a
             href="https://www.npmjs.com/package/@chibi3d/runtime"
             target="_blank"

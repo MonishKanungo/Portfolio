@@ -38,7 +38,9 @@ function SmoothScroll({ children, isInsideModal = false }: LenisProps) {
       root
       autoRaf={false}
       options={{
-        duration: reducedMotion ? 0 : 2,
+        lerp: reducedMotion ? 1 : 0.085,
+        duration: reducedMotion ? 0 : 1.15,
+        wheelMultiplier: 0.95,
         smoothWheel: !reducedMotion,
         prevent: (node) => {
           if (isInsideModal) return true;

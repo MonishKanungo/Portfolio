@@ -554,67 +554,89 @@ export const TOP_10_SKILLS: {
   rank: number;
   title: string;
   detail: string;
+  icon: string;
+  badge: string;
   gradient: string;
 }[] = [
   {
     rank: 1,
     title: "Agent Harnesses",
     detail: "Eval harnesses, ActLeak Bench, PII write gates & tool sandboxes",
-    gradient: "#e50914, #4a0409",
+    icon: "/assets/keyboard/icons/agent-harness.svg",
+    badge: "Core Stack",
+    gradient: "#e50914 0%, #3b0408 55%, #110405 100%",
   },
   {
     rank: 2,
     title: "Agentic AI",
     detail: "Autonomous multi-step planning, remediation & pricing agents",
-    gradient: "#b3121b, #2b0508",
+    icon: "/assets/keyboard/icons/multi-agent.svg",
+    badge: "Production",
+    gradient: "#b3121b 0%, #2b0508 60%, #120608 100%",
   },
   {
     rank: 3,
     title: "RAG Pipelines",
     detail: "Hybrid retrieval, PDF parsing & Neo4j knowledge graphs",
-    gradient: "#123c7c, #060d1f",
+    icon: "/assets/keyboard/icons/rag.svg",
+    badge: "Featured",
+    gradient: "#1d4ed8 0%, #0b1a4a 60%, #050914 100%",
   },
   {
     rank: 4,
     title: "LangGraph & MCP",
     detail: "Stateful agent graphs, tool protocols & A2A coordination",
-    gradient: "#0f6b50, #04160f",
+    icon: "/assets/keyboard/icons/langgraph.svg",
+    badge: "Core Stack",
+    gradient: "#047857 0%, #063529 60%, #04120e 100%",
   },
   {
     rank: 5,
     title: "LLM Evaluation",
     detail: "LoCoMo benchmarking, recall/latency tuning & safety audits",
-    gradient: "#6b2a8e, #170520",
+    icon: "/assets/keyboard/icons/llm-eval.svg",
+    badge: "Research",
+    gradient: "#7e22ce 0%, #2e0f4f 60%, #0e0518 100%",
   },
   {
     rank: 6,
     title: "Python & FastAPI",
     detail: "High-throughput async AI backends, WebSockets & REST APIs",
-    gradient: "#8a5a0b, #1f1402",
+    icon: "/assets/keyboard/icons/fastapi.svg",
+    badge: "Core Stack",
+    gradient: "#0f766e 0%, #093432 60%, #041212 100%",
   },
   {
     rank: 7,
     title: "PyTorch & ML",
     detail: "Deep learning, forecasting models & Scikit-learn pipelines",
-    gradient: "#8e0e16, #2b0508",
+    icon: "/assets/keyboard/icons/pytorch.svg",
+    badge: "Production",
+    gradient: "#c2410c 0%, #431407 60%, #140704 100%",
   },
   {
     rank: 8,
     title: "Vector & Graph DBs",
     detail: "Neo4j, SQLite caches, PostgreSQL, MongoDB & Redis",
-    gradient: "#123c7c, #060d1f",
+    icon: "/assets/keyboard/icons/neo4j.svg",
+    badge: "Production",
+    gradient: "#0369a1 0%, #0c2d48 60%, #050f18 100%",
   },
   {
     rank: 9,
     title: "Cloud AI (AWS/GCP)",
     detail: "Cloud spend optimization & scalable model deployment",
-    gradient: "#0f6b50, #04160f",
+    icon: "/assets/keyboard/icons/aws.svg",
+    badge: "Production",
+    gradient: "#b45309 0%, #3f1d06 60%, #140a03 100%",
   },
   {
     rank: 10,
     title: "Docker & MLOps",
     detail: "Kubernetes, MLflow, CI/CD & production monitoring",
-    gradient: "#6b2a8e, #170520",
+    icon: "/assets/keyboard/icons/docker.svg",
+    badge: "MLOps",
+    gradient: "#3730a3 0%, #171547 60%, #070617 100%",
   },
 ];
 

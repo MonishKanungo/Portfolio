@@ -74,7 +74,7 @@ const HeroSection = () => {
           </Blur>
 
           <Blur animate={!isLoading} delay={0.65}>
-            <p className="mt-4 text-base sm:text-xl font-light text-[#b3b3b3] max-w-md">
+            <p className="mt-4 font-display text-2xl sm:text-3xl tracking-[0.05em] uppercase text-[#e50914] drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] max-w-lg">
               {config.tagline}
             </p>
           </Blur>

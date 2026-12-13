@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 import AppOverlays from "@/components/app-overlays";
 
@@ -24,7 +23,6 @@ export default function SiteFrame({
 
   return (
     <>
-      <Header githubStars={githubStars} />
       {children}
       <Footer />
       <AppOverlays />

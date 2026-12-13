@@ -26,7 +26,7 @@ const SkillsSection = () => {
         "relative border-t border-[#e50914]/20",
         showGrid
           ? "flex w-full min-h-screen flex-col justify-center py-20 px-4 sm:px-8"
-          : "w-full min-h-[85dvh] md:min-h-[115dvh] flex flex-col justify-start pt-24 pb-16 px-4 sm:px-8 pointer-events-none"
+          : "w-full min-h-[125dvh] md:min-h-[165dvh] flex flex-col justify-start pt-24 pb-24 px-4 sm:px-8 pointer-events-none"
       )}
     >
       <SectionHeader
