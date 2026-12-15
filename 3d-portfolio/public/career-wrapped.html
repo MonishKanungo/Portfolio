@@ -147,7 +147,10 @@
 
   /* summary */
   .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .grid6 > div { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 12px 10px; min-width: 0; }
+  .grid6 > div, .grid6 > a { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 12px 10px; min-width: 0; text-decoration: none; display: block; position: relative; }
+  .grid6 > a { cursor: pointer; border: 1px solid rgba(198,255,61,.25); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .grid6 > a::after { content: "↗"; position: absolute; top: 8px; right: 10px; font-size: .72rem; font-weight: 800; color: var(--lime); opacity: .75; }
+  .grid6 > a:hover { transform: translateY(-2px); border-color: var(--lime); box-shadow: 0 8px 20px rgba(0,0,0,.35); }
   .grid6 b { display: block; font: 900 1.45rem var(--display); color: var(--lime); letter-spacing: -.03em; }
   .grid6 span { font-size: .72rem; line-height: 1.25; display: block; margin-top: 4px; opacity: .85; }
   .title-card { font-family: var(--display); font-weight: 900; font-size: clamp(1.7rem, 9vw, 2.5rem); letter-spacing: -.03em; line-height: 1; color: var(--a); }
@@ -286,11 +289,11 @@
     <div class="title-card rise d2" style="color:var(--ink)">My career<br>in numbers</div>
     <div class="grid6 rise d3">
       <div><b>3</b><span>companies</span></div>
-      <div><b>16</b><span>agents in one platform</span></div>
-      <div><b>28%</b><span>cloud waste cut</span></div>
-      <div><b>83.3%</b><span>memory recall</span></div>
+      <a href="https://oora.ai" target="_blank" rel="noopener"><b>16</b><span>agents in one platform</span></a>
+      <a href="https://eaglelens.ai" target="_blank" rel="noopener"><b>28%</b><span>cloud waste cut</span></a>
+      <a href="https://pypi.org/project/markmem/" target="_blank" rel="noopener"><b>83.3%</b><span>memory recall</span></a>
       <div><b>1</b><span>paper co-authored</span></div>
-      <div><b>2</b><span>hotel clients</span></div>
+      <a href="https://haulnova.in" target="_blank" rel="noopener"><b>2</b><span>hotel clients</span></a>
     </div>
     <p class="rise d4"><b>Want the full albums? Keep going.</b></p>
   </section>
