@@ -80,7 +80,7 @@ const HeroSection = () => {
           </Blur>
 
           <div className="mt-7 flex flex-wrap items-center justify-center md:justify-start gap-3 w-full sm:w-auto">
-            <Box animate={!isLoading} delay={0.9} className="inline-flex">
+            <Box animate={!isLoading} delay={0.9}>
               <Button
                 type="button"
                 onClick={handlePlayWrapped}
