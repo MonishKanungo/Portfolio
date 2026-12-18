@@ -79,12 +79,12 @@ const HeroSection = () => {
             </p>
           </Blur>
 
-          <div className="mt-7 flex flex-col sm:flex-row w-full sm:w-auto items-center justify-center md:justify-start gap-3">
-            <Box animate={!isLoading} delay={0.9}>
+          <div className="mt-7 flex flex-wrap items-center justify-center md:justify-start gap-3 w-full sm:w-auto">
+            <Box animate={!isLoading} delay={0.9} className="inline-flex">
               <Button
                 type="button"
                 onClick={handlePlayWrapped}
-                className="w-full sm:w-auto max-w-[280px] bg-white hover:bg-zinc-200 text-black font-bold px-7 py-6 text-sm sm:text-base rounded-md shadow-lg transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
+                className="bg-white hover:bg-zinc-200 text-black font-bold px-6 sm:px-7 py-5 sm:py-6 text-sm sm:text-base rounded-md shadow-lg transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
               >
                 <Play className="w-4 h-4 fill-current" />
                 Play
@@ -95,7 +95,7 @@ const HeroSection = () => {
               type="button"
               onClick={() => triggerNetflixModal("exp:1")}
               variant="outline"
-              className="w-full sm:w-auto max-w-[280px] bg-[#6d6d6e]/70 hover:bg-[#6d6d6e]/90 text-white border border-white/25 backdrop-blur-md font-bold px-7 py-6 text-sm sm:text-base rounded-md transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
+              className="bg-[#6d6d6e]/70 hover:bg-[#6d6d6e]/90 text-white border border-white/25 backdrop-blur-md font-bold px-6 sm:px-7 py-5 sm:py-6 text-sm sm:text-base rounded-md transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
             >
               <Info className="w-4 h-4" />
               More Info
@@ -103,7 +103,7 @@ const HeroSection = () => {
 
             <Link
               href="#projects"
-              className="text-xs sm:text-sm font-medium text-zinc-300 hover:text-[#e50914] underline underline-offset-4 sm:ml-2 transition-colors"
+              className="w-full sm:w-auto text-center text-xs sm:text-sm font-medium text-zinc-300 hover:text-[#e50914] underline underline-offset-4 sm:ml-2 mt-1 sm:mt-0 transition-colors"
             >
               Browse Rows
             </Link>
