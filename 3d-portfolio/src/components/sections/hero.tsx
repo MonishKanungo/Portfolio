@@ -31,11 +31,11 @@ const Box = ({
   children: React.JSX.Element;
 }) =>
   animate ? (
-    <BoxReveal delay={delay} width="100%">
+    <BoxReveal delay={delay} width="fit-content">
       {children}
     </BoxReveal>
   ) : (
-    <div style={{ width: "100%" }}>{children}</div>
+    <div style={{ width: "fit-content" }}>{children}</div>
   );
 
 const HeroSection = () => {
